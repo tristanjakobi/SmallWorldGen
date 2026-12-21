@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07100f" />
+    <meta name="description" content="Meridian is a staged procedural fantasy world generator: tectonics, climate, ecology and the civilizations that geography makes possible." />
+    <title>Meridian — World Forge</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230b1b1a' stroke='%23dfb56f' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%236cc7b8' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23dfb56f'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="topbar">
+        <button class="brand" id="brandBtn" type="button" title="Back to the world’s origin" aria-label="Meridian — go to stage one">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+              <circle cx="17" cy="17" r="13.5" stroke="currentColor" stroke-width="1.4" />
+              <ellipse cx="17" cy="17" rx="13.5" ry="5.2" transform="rotate(-24 17 17)" stroke="var(--teal)" stroke-width="1.2" />
+              <circle cx="17" cy="17" r="3.2" fill="currentColor" />
+              <circle cx="28.7" cy="10.6" r="1.6" fill="var(--teal)" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">MERIDIAN</span>
+            <span class="brand-sub">world forge</span>
+          </span>
+        </button>
+
+        <nav class="stepper" id="stepper" aria-label="World generation stages"></nav>
+
+        <div class="topbar-tools">
+          <button class="icon-button" id="resetViewBtn" type="button" title="Reset globe view" aria-label="Reset globe view">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" /><path d="M3.5 4.5v5h5" /><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <div class="backend-pill" id="backendPill" title="Simulation runs in a background worker. Rendering uses Three.js WebGPU with a WebGL 2 fallback.">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="backendLabel">Starting renderer…</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="viewport" id="viewport" aria-label="Planet view">
+          <div class="viewport-bg" aria-hidden="true"></div>
+          <div id="globeHost" class="globe-host"></div>
+          <div id="labelHost" class="label-host"></div>
+
+          <div class="viewport-top">
+            <div class="layer-switch" id="layerSwitch" role="tablist" aria-label="Map layer"></div>
+            <div class="planet-tag" id="planetTag">
+              <span class="planet-tag-eyebrow">Planet</span>
+              <span class="planet-tag-name" id="planetTagName">Unnamed world</span>
+            </div>
+          </div>
+
+          <div class="viewport-bottom">
+            <div class="legend" id="legend" aria-live="polite"></div>
+            <div class="view-tools">
+              <label class="relief-control" for="reliefSlider" title="Vertical exaggeration of mountains and valleys">
+                <span>Relief</span>
+                <input id="reliefSlider" type="range" min="0.5" max="2.2" step="0.05" value="1" />
+                <output id="reliefValue">1.00×</output>
+              </label>
+              <div class="orbit-hint" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)"/></svg>
+                <span>Drag to orbit · scroll to zoom</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="loading-overlay" id="loadingOverlay" hidden aria-live="polite">
+            <div class="loading-card">
+              <div class="loading-orb" aria-hidden="true"><i></i><b></b></div>
+              <div class="loading-copy">
+                <span class="loading-stage" id="loadingStage">Tectonics</span>
+                <span class="loading-label" id="loadingLabel">Reading the stones…</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="error-banner" id="errorBanner" role="alert" hidden>
+            <span class="error-icon" aria-hidden="true"></span>
+            <div class="error-copy"><b>Something went wrong in the workshop.</b><span id="errorText"></span></div>
+            <button class="error-close" id="errorClose" type="button" aria-label="Dismiss error">×</button>
+          </div>
+        </section>
+
+        <aside class="panel" id="panel" aria-label="Stage controls">
+          <div class="panel-scroll" id="panelScroll">
+            <header class="stage-header">
+              <div class="eyebrow" id="stageEyebrow"></div>
+              <h1 class="stage-title" id="stageTitle"></h1>
+              <p class="stage-lead" id="stageLead"></p>
+            </header>
+            <div class="stage-controls" id="stageControls"></div>
+            <div class="results" id="resultArea"></div>
+          </div>
+          <footer class="panel-footer" id="panelFooter"></footer>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
